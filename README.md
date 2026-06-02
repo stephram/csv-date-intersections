@@ -45,7 +45,7 @@ Overlapping days: 57
 
 ## CSV format
 
-Each file must contain one date range per line with two comma-separated columns in `yyyy-MM-dd` format:
+Each file must contain one date range per line with two comma-separated columns in `dd/mm/yyyy` format:
 
 ```
 dd/mm/yyyy,dd/mm/yyyy
