@@ -7,11 +7,13 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Parses a CSV file into a list of {@link DateRange} objects.
@@ -28,7 +30,8 @@ import java.util.List;
  */
 public class CsvParser {
 
-    private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ISO_LOCAL_DATE;
+    //private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ISO_LOCAL_DATE;
+    private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     private CsvParser() {}
 
@@ -68,11 +71,25 @@ public class CsvParser {
                     continue;
                 }
 
-                LocalDate start = parseDate(rawStart, sourceName, lineNumber, "start");
-                LocalDate end   = parseDate(rawEnd,   sourceName, lineNumber, "end");
+                LocalDate startDate;
+                LocalDate endDate;
 
                 try {
-                    ranges.add(new DateRange(start, end));
+                    startDate = parseDate(rawStart, sourceName, lineNumber, "start");
+                }
+                catch (DateTimeParseException e) {
+                    throw new CsvParseException(sourceName, lineNumber, e.getMessage());
+                }
+
+                try {
+                    endDate = parseDate(rawEnd, sourceName, lineNumber, "end");
+                }
+                catch (DateTimeParseException e) {
+                    throw new CsvParseException(sourceName, lineNumber, e.getMessage());
+                }
+
+                try {
+                    ranges.add(new DateRange(startDate, endDate));
                 } catch (IllegalArgumentException e) {
                     throw new CsvParseException(sourceName, lineNumber, e.getMessage());
                 }

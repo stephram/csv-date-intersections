@@ -46,10 +46,7 @@ public class Main {
                     " — " + ranges1.size() + " range(s)");
             System.out.println("File 2: " + path2.getFileName() +
                     " — " + ranges2.size() + " range(s)");
-            System.out.println();
-
             long overlappingDays = IntersectionCalculator.calculate(ranges1, ranges2);
-
             System.out.println("Overlapping days: " + overlappingDays);
 
         } catch (CsvParser.CsvParseException e) {
