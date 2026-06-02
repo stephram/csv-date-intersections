@@ -48,8 +48,9 @@ Overlapping days: 57
 Each file must contain one date range per line with two comma-separated columns in `yyyy-MM-dd` format:
 
 ```
-2024-01-01,2024-03-31
-2024-06-15,2024-07-20
+dd/mm/yyyy,dd/mm/yyyy
+dd/mm/yyyy,dd/mm/yyyy
+...
 ```
 
 - An optional header row (e.g. `start,end`) is detected and skipped automatically.
